@@ -1,0 +1,668 @@
+
+/*
+ * style.css
+ * ------------------------------------------------------------
+ * Base styles for all pages. The layout already works, so you can focus on
+ * the parts marked TODO and on making the app look like YOUR design.
+ */
+
+/* ---------- 1. Theme variables (change these to restyle the whole app) ---------- */
+
+:root {
+  /* Main Instagram dark theme */
+  --color-bg: #10121e;
+  --color-surface: #1b1d2e;
+  --color-primary: #ff668c;
+  --color-primary-dark: #e94c78;
+  --color-text: #f7f2f5;
+  --color-muted: #aaa8bd;
+  --color-border: #34364d;
+  --color-error: #ff526b;
+  --color-success: #55d6a5;
+
+  /* Password strength colours */
+  --color-weak: #ff526b;
+  --color-medium: #ffc857;
+  --color-strong: #55d6a5;
+
+  --radius: 12px;
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+
+/* ---------- 2. Reset and base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--color-text);
+  background:
+    radial-gradient(circle at top left, #35203f 0%, transparent 35%),
+    var(--color-bg);
+}
+
+h1, h2, h3 {
+  margin: 0 0 0.5rem;
+}
+
+a {
+  color: #55d9df;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #ff668c;
+}
+
+/* ---------- 3. Login / signup pages ---------- */
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.card {
+  width: 100%;
+  max-width: 400px;
+  background: #202033;
+  border: 1px solid #45405f;
+  border-radius: 12px;
+  box-shadow:
+    0 8px 28px rgba(0, 0, 0, 0.35),
+    0 0 25px rgba(255, 102, 140, 0.12);
+  padding: 2rem;
+}
+
+
+.card-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.subtitle {
+  color: var(--color-muted);
+  margin: 0;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="email"] {
+  padding: 0.75rem;
+  background: #111321;
+  color: var(--color-text);
+  border: 1px solid #45445e;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+input::placeholder {
+  color: #85849b;
+}
+
+input:focus {
+  outline: none;
+  border-color: #55d9df;
+  box-shadow: 0 0 0 2px rgba(85, 217, 223, 0.15);
+}
+
+/* TODO: add a style for invalid inputs, e.g. input.invalid { border-color: ... } */
+
+.form-message {
+  min-height: 1.2rem;
+  font-size: 0.9rem;
+  margin: 0 0 0.75rem;
+}
+
+.form-message.error {
+  color: var(--color-error);
+}
+
+.form-message.success {
+  color: var(--color-success);
+}
+
+.switch-link {
+  text-align: center;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  border: none;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(90deg, #ff668c, #ff9566);
+  color: #ffffff;
+  width: 100%;
+  font-weight: 700;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(90deg, #e94c78, #ed8055);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: #55d9df;
+  border: 1px solid #55d9df;
+}
+
+.btn-secondary:hover {
+  background: rgba(85, 217, 223, 0.1);
+}
+
+/* ---------- 4. Password strength meter ---------- */
+.strength-meter {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.4rem;
+}
+
+.strength-bar {
+  flex: 1;
+  height: 8px;
+  background: var(--color-border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.strength-bar-fill {
+  height: 100%;
+  width: 0%;                   /* JavaScript changes this width */
+  background: var(--color-muted);
+  transition: width 0.25s ease;
+}
+
+.strength-text {
+  font-size: 0.8rem;
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.strength-meter.weak .strength-bar-fill {
+  background: var(--color-weak);
+}
+
+.strength-meter.medium .strength-bar-fill {
+  background: var(--color-medium);
+}
+
+.strength-meter.strong .strength-bar-fill {
+  background: var(--color-strong);
+}
+
+.strength-feedback {
+  margin: 0.4rem 0 0;
+  padding-left: 1.1rem;
+  font-size: 0.8rem;
+  color: var(--color-muted);
+}
+
+/* ---------- 5. Chat page ---------- */
+.chat-layout {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  height: 100vh;
+}
+
+.sidebar {
+  background: #171829;
+  color: var(--color-text);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  border-right: 1px solid var(--color-border);
+}
+
+.sidebar h3 {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: #55d9df;
+  margin-top: 1rem;
+}
+
+.current-user {
+  font-size: 0.85rem;
+  margin: 0;
+  background: rgba(255, 102, 140, 0.08);
+  padding: 0.65rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 102, 140, 0.2);
+}
+
+.user-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.user-item {
+  padding: 0.75rem;
+  border-radius: 8px;
+  cursor: default;
+  transition: background 0.2s ease;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.user-item:hover {
+  background: #292b43;
+}
+
+.user-name {
+  color: var(--color-text);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.user-role {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.25rem 0.5rem;
+  border-radius: 20px;
+  background: rgba(85, 217, 223, 0.12);
+  color: #55d9df;
+}
+
+.current-user-item {
+  background: rgba(255, 102, 140, 0.10);
+  border: 1px solid rgba(255, 102, 140, 0.2);
+}
+
+/* TODO: style the user list items (hover, online dot, role badge ...) */
+
+.chat-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  background: #191b2c;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text);
+}
+
+.status {
+  font-size: 0.8rem;
+  color: #55d9df;
+}
+
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  background:
+    radial-gradient(
+      circle at top left,
+      rgba(166, 91, 186, 0.12),
+      transparent 45%
+    ),
+    #10121e;
+}
+
+/* One message bubble (created by js/chat.js) */
+.message {
+  max-width: 70%;
+  background: #29283f;
+  color: #f5f5f5;
+  padding: 0.75rem 1rem;
+  border-radius: 16px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+  align-self: flex-start;
+}
+
+.message.mine {
+  align-self: flex-end;
+  background: linear-gradient(135deg, #e94e91, #a84bc2);
+  color: #ffffff;
+}
+
+.message-meta {
+  display: flex;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--color-muted);
+  margin-bottom: 0.2rem;
+}
+
+.message-sender {
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.message.mine .message-meta,
+.message.mine .message-sender {
+  color: #ffe0eb;
+}
+
+.message-text {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.message-form {
+  display: flex;
+  gap: 0.5rem;
+  padding: 1rem 1.25rem;
+  background: #191b2c;
+  border-top: 1px solid var(--color-border);
+}
+
+.message-form input {
+  flex: 1;
+  background: #111321;
+  color: #ffffff;
+  border: 1px solid #45445e;
+  border-radius: 20px;
+}
+
+.message-form .btn-primary {
+  width: auto;
+  border-radius: 20px;
+}
+
+/* ---------- 6. Small screens ---------- */
+@media (max-width: 700px) {
+  .chat-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    display: none;
+  }
+}
+
+
+/* ---------- 7. Admin panel ---------- */
+
+.admin-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 3rem 1.5rem;
+}
+
+.admin-card {
+  width: 100%;
+  max-width: 1050px;
+  padding: 2rem;
+  background: #202033;
+  border: 1px solid #45405f;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.admin-header h1 {
+  margin: 0;
+  color: var(--color-text);
+}
+
+.back-link {
+  color: #55d9df;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.back-link:hover {
+  color: #ff668c;
+}
+
+.admin-card .subtitle {
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+}
+
+/* Users table */
+.users-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #171829;
+}
+
+.users-table th {
+  padding: 1rem;
+  text-align: left;
+  background: #292b43;
+  color: #55d9df;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.users-table td {
+  padding: 1rem;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text);
+  font-size: 0.9rem;
+}
+
+.users-table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.users-table tbody tr:hover {
+  background: #25273d;
+}
+
+.users-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Role badges */
+.role-badge {
+  display: inline-block;
+  padding: 0.3rem 0.7rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.role-user {
+  background: rgba(85, 217, 223, 0.12);
+  color: #55d9df;
+}
+
+.role-moderator {
+  background: rgba(255, 200, 87, 0.12);
+  color: #ffc857;
+}
+
+.role-admin {
+  background: rgba(255, 102, 140, 0.15);
+  color: #ff668c;
+}
+
+/* Role dropdown */
+.users-table select {
+  padding: 0.55rem 0.7rem;
+  background: #111321;
+  color: var(--color-text);
+  border: 1px solid #45445e;
+  border-radius: 7px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  margin-right: 0.5rem;
+}
+
+.users-table select:focus {
+  outline: none;
+  border-color: #55d9df;
+}
+
+/* Save button */
+.btn-small {
+  padding: 0.55rem 0.9rem;
+  background: linear-gradient(90deg, #ff668c, #ff9566);
+  color: white;
+  font-size: 0.85rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.btn-small:hover {
+  background: linear-gradient(90deg, #e94c78, #ed8055);
+  transform: translateY(-1px);
+}
+
+.btn-small:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Admin success and error messages */
+.admin-card .form-message.success {
+  color: var(--color-success);
+}
+
+.admin-card .form-message.error {
+  color: var(--color-error);
+}
+
+/* Admin panel on smaller screens */
+@media (max-width: 700px) {
+  .admin-page {
+    padding: 1rem 0.5rem;
+  }
+
+  .admin-card {
+    padding: 1rem;
+  }
+
+  .admin-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .users-table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
+
+/* Delete message button */
+.btn-delete {
+  padding: 0.35rem 0.65rem;
+  background: rgba(255, 82, 107, 0.12);
+  color: #ff668c;
+  border: 1px solid rgba(255, 102, 140, 0.4);
+  border-radius: 7px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.btn-delete:hover {
+  background: #ff526b;
+  color: white;
+  border-color: #ff526b;
+}
+
+/* ---------- Users list in chat sidebar ---------- */
+
+.user-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.8rem 0 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.user-list li {
+  padding: 0.75rem 0.9rem;
+  background: #202236;
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-primary);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: 0.2s ease;
+}
+
+.user-list li:hover {
+  background: #292b43;
+  border-left-color: #55d9df;
+  transform: translateX(3px);
+}
+
+/* Align username and role badge */
+.user-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.user-list-name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.user-list .role-badge {
+  flex-shrink: 0;
+  font-size: 0.7rem;
+  padding: 0.25rem 0.55rem;
+}
